@@ -1,0 +1,129 @@
+---
+title: Getting Started
+
+description: Step-by-step guide to set up and use New-Tel IP-telephony services
+---
+
+## Account Setup
+
+Begin your New-Tel journey by creating an account. This process takes minutes and unlocks access to virtual numbers and SIP configurations. You receive immediate credentials to start making calls.
+
+<Callout kind="tip">
+
+Prepare your business details and preferred virtual number prefix before registering to streamline the process.
+
+</Callout>
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+
+    Visit the New-Tel website and click register. Fill in your email, password, and company information.
+
+    ```javascript
+    // Registration API example
+    const registerData = {
+      email: 'business@example.com',
+      password: 'securepass123',
+      company: 'Your Company'
+    };
+    ```
+
+  </Step>
+  <Step title="Verify Email" icon="mail">
+
+    Check your inbox for a verification link. Click it to activate your account.
+
+  </Step>
+  <Step title="Select Plan" icon="credit-card">
+
+    Choose a plan based on expected call volume. Per-second billing applies to all outgoing calls.
+
+  </Step>
+</Steps>
+
+## Device Configuration
+
+Configure your softphone or hardware device with SIP details from your dashboard.
+
+<Tabs>
+  <Tab title="Zoiper Softphone" icon="monitor">
+
+    Open Zoiper and add a new SIP account.
+
+    ````javascript
+    // Zoiper-like config (inside Tab)
+    sipSettings = {
+      username: 'yourusername',
+      password: 'yourpassword',
+      domain: 'sip.new-tel.com',
+      outboundProxy: 'sip.new-tel.com:5060'
+    };
+    ````
+
+    Test the connection by registering the account.
+
+  </Tab>
+  <Tab title="Asterisk PBX" icon="server">
+
+    Edit sip.conf and add your New-Tel peer.
+
+    ````bash
+    // Asterisk setup (inside Tab)
+    [newtel-peer]
+    type=peer
+    host=sip.new-tel.com
+    port=5060
+    username=yourusername
+    secret=yourpassword
+    disallow=all
+    allow=ulaw,alaw
+    dtmfmode=rfc2833
+    ````
+
+    Reload Asterisk with `asterisk -rx "sip reload"`.
+
+  </Tab>
+</Tabs>
+
+<Columns cols={2}>
+  <Card title="Virtual Numbers" icon="phone" href="#">
+    Order numbers from various Russian regions. Assign them to your SIP trunks for incoming calls.
+  </Card>
+  <Card title="Caller ID" icon="user" href="#">
+    Set custom caller ID for outgoing calls. Enhance branding with your business number.
+  </Card>
+</Columns>
+
+<ExpandableGroup>
+  <Expandable title="What is SIP?" default-open="false">
+
+    SIP (Session Initiation Protocol) is a signaling protocol for initiating VoIP calls. New-Tel uses SIP over UDP or TCP for reliable connections.
+
+  </Expandable>
+  <Expandable title="Billing Details" default-open="false">
+
+    Calls are billed per second after the first minute. Check rates for international destinations in the dashboard.
+
+  </Expandable>
+</ExpandableGroup>
+
+## Testing Your Setup
+
+Make a test call to confirm everything works. Use the built-in dashboard to view call logs and quality metrics.
+
+<CodeGroup tabs="JavaScript,Bash">
+  ```javascript
+  // Monitor call status
+  fetch('https://api.new-tel.com/calls/status', {
+    headers: { 'Authorization': 'Bearer your_token' }
+  })
+  .then(res => res.json())
+  .then(data => console.log('Active calls:', data));
+  ```
+  ```bash
+  # CLI tool example
+  newtel-cli status --token your_token
+  ```
+</CodeGroup>
+
+Once set up, you handle incoming and outgoing calls effortlessly. Integrate with CRM for automatic logging. Scale by adding more numbers or trunks as needed. New-Tel's support team assists with any configuration issues. Monitor usage to stay within budget. The service supports features like call forwarding and voicemail. Enjoy nationwide coverage without infrastructure costs. This setup positions your business for efficient communication.

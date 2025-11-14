@@ -1,0 +1,186 @@
+openapi: '3.0.0'
+info:
+  version: 1.0.0
+  title: New-Tel IP-Telephony API
+  license:
+    name: MIT
+servers:
+  - url: https://api.new-tel.com/v1
+paths:
+  /calls:
+    get:
+      summary: List all calls
+      operationId: listCalls
+      parameters:
+        - name: limit
+          in: query
+          description: How many items to return at one time (max 100)
+          required: false
+          schema:
+            type: integer
+            format: int32
+      responses:
+        '200':
+          description: A paged array of calls
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Calls'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Initiate a new call
+      operationId: createCall
+      responses:
+        '201':
+          description: Call initiated successfully
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /calls/{callId}:
+    get:
+      summary: Retrieve details for a specific call
+      operationId: getCallById
+      parameters:
+        - name: callId
+          in: path
+          required: true
+          description: The ID of the call to retrieve
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Expected response to a valid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Call'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /numbers:
+    get:
+      summary: List available virtual numbers
+      operationId: listNumbers
+      parameters:
+        - name: region
+          in: query
+          description: Filter numbers by Russian region code
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A paged array of virtual numbers
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Numbers'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Provision a new virtual number
+      operationId: provisionNumber
+      responses:
+        '201':
+          description: Number provisioned successfully
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /numbers/{numberId}:
+    get:
+      summary: Get details for a specific virtual number
+      operationId: getNumberById
+      parameters:
+        - name: numberId
+          in: path
+          required: true
+          description: The ID of the virtual number to retrieve
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Expected response to a valid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Number'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Call:
+      required:
+        - id
+        - from
+      properties:
+        id:
+          type: string
+        from:
+          type: string
+        to:
+          type: string
+        duration:
+          type: integer
+          format: int32
+        status:
+          type: string
+          enum: [initiated, ringing, answered, completed, failed]
+    Calls:
+      type: array
+      items:
+        $ref: '#/components/schemas/Call'
+    Number:
+      required:
+        - id
+        - value
+      properties:
+        id:
+          type: string
+        value:
+          type: string
+        region:
+          type: string
+        status:
+          type: string
+          enum: [available, provisioned, active, suspended]
+    Numbers:
+      type: array
+      items:
+        $ref: '#/components/schemas/Number'
+    Error:
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string

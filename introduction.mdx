@@ -1,0 +1,104 @@
+---
+title: Introduction
+
+description: Overview of New-Tel IP-telephony services and core capabilities
+---
+
+## Getting Started
+
+New-Tel provides reliable IP-telephony services across Russia, offering high-quality voice connections, affordable pricing, per-second billing, and 24/7 technical support. You connect seamlessly to the service using standard SIP protocols, enabling calls from any device with internet access. Start by registering an account to access virtual numbers and manage your telephony setup.
+
+<Columns cols={3}>
+  <Card title="Reliable Connections" icon="phone" href="#">
+    Experience clear voice quality with minimal latency. New-Tel uses advanced VoIP technology to ensure stable calls even in remote areas.
+  </Card>
+  <Card title="Affordable Pricing" icon="dollar-sign" href="#">
+    Benefit from competitive rates and per-second billing. No hidden fees mean you only pay for what you use.
+  </Card>
+  <Card title="24/7 Support" icon="headset" href="#">
+    Get assistance anytime with dedicated technical support. Resolve issues quickly via phone, email, or chat.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+
+New-Tel supports integration with popular PBX systems like Asterisk and FreePBX for enhanced functionality.
+
+</Callout>
+
+## Quick Setup Guide
+
+Follow these steps to begin using New-Tel services.
+
+<Steps>
+  <Step title="Register Account" icon="user">
+
+    Create your account on the New-Tel portal. Provide basic details like email and company information.
+
+    ```javascript
+    // Example API call to register (standalone)
+    fetch('https://api.new-tel.com/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'user@example.com', name: 'John Doe' })
+    })
+    .then(response => response.json())
+    .then(data => console.log(data));
+    ```
+
+  </Step>
+  <Step title="Configure SIP" icon="settings">
+
+    Set up your SIP credentials in your softphone or PBX. Use the provided username, password, and server details.
+
+  </Step>
+  <Step title="Make First Call" icon="phone">
+
+    Dial a test number to verify connectivity. Monitor call quality and billing in the dashboard.
+
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="SIP Configuration" icon="code">
+
+    Configure your device with these settings:
+
+    ````javascript
+    // SIP settings example (inside Tab)
+    const sipConfig = {
+      uri: 'sip:user@new-tel.com',
+      authorizationUser: 'username',
+      password: 'yourpassword',
+      wsServers: 'wss://sip.new-tel.com:8089/ws'
+    };
+    ````
+
+  </Tab>
+  <Tab title="PBX Integration" icon="server">
+
+    For Asterisk, add to sip.conf:
+
+    ````bash
+    // Asterisk config example (inside Tab)
+    [new-tel]
+    type=peer
+    host=sip.new-tel.com
+    username=yourusername
+    secret=yourpassword
+    fromuser=yourusername
+    context=from-newtel
+    insecure=port,invite
+    qualify=yes
+    ````
+
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Features" default-open="false">
+
+Explore options like call recording and IVR setup. These enhance your telephony experience for business needs.
+
+</Expandable>
+
+New-Tel stands out with its nationwide coverage and flexible plans. You scale easily from personal use to enterprise levels. The service integrates with CRM systems for automated call logging. Security features include encrypted connections to protect sensitive communications. Monitor usage through intuitive dashboards that provide real-time insights. With per-second billing, you optimize costs effectively. Technical support resolves issues promptly, ensuring minimal downtime. Whether for sales calls or customer service, New-Tel delivers professional-grade telephony. Start today to transform your communication strategy.

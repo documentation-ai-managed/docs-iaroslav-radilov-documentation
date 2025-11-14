@@ -1,0 +1,148 @@
+---
+title: Integration
+
+description: How to integrate New-Tel IP-telephony with your systems and APIs
+---
+
+## API Overview
+
+Integrate New-Tel services using RESTful APIs for call management and reporting. You automate tasks like provisioning numbers and monitoring usage. Authentication uses API keys generated in your dashboard.
+
+<Callout kind="alert">
+
+Always use HTTPS for API calls to protect sensitive data like call records.
+
+</Callout>
+
+<Columns cols={2}>
+  <Card title="REST API" icon="api" href="#">
+    Standard endpoints for CRUD operations on calls and numbers. JSON payloads for requests and responses.
+  </Card>
+  <Card title="Webhooks" icon="zap" href="#">
+    Real-time notifications for events like call start or end. Configure URLs in the dashboard.
+  </Card>
+</Columns>
+
+## Setting Up Authentication
+
+Generate an API key and include it in headers.
+
+<Steps>
+  <Step title="Generate Key" icon="key">
+
+    Navigate to API settings in the dashboard and create a new key.
+
+    ```javascript
+    // Store key securely
+    const API_KEY = 'your_api_key_here';
+    ```
+
+  </Step>
+  <Step title="Make Authenticated Request" icon="send">
+
+    Add the key to your HTTP headers.
+
+    <Request tabs="JavaScript,cURL">
+      ````javascript
+      // API request example (inside Request, 4 backticks)
+      fetch('https://api.new-tel.com/v1/calls', {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${API_KEY}`,
+          'Content-Type': 'application/json'
+        }
+      })
+      .then(res => res.json())
+      .then(data => console.log(data));
+      ````
+      ````bash
+      # cURL example (inside Request, 4 backticks)
+      curl -X GET https://api.new-tel.com/v1/calls \
+        -H "Authorization: Bearer your_api_key" \
+        -H "Content-Type: application/json"
+      ````
+    </Request>
+
+  </Step>
+  <Step title="Handle Responses" icon="check-circle">
+
+    Parse JSON responses for success or error details.
+
+  </Step>
+</Steps>
+
+## Webhook Configuration
+
+Set up webhooks to receive event notifications.
+
+<Tabs>
+  <Tab title="Call Events" icon="phone">
+
+    Subscribe to events like `call.initiated` or `call.completed`.
+
+    ````javascript
+    // Webhook payload example (inside Tab)
+    {
+      "event": "call.completed",
+      "callId": "12345",
+      "duration": 120,
+      "cost": 0.50,
+      "direction": "outbound"
+    }
+    ````
+
+    Validate signatures to ensure authenticity.
+
+  </Tab>
+  <Tab title="Number Provisioning" icon="plus">
+
+    Get notified when numbers are activated.
+
+    ````json
+    // Provisioning event (inside Tab)
+    {
+      "event": "number.provisioned",
+      "number": "+7-495-123-4567",
+      "status": "active"
+    }
+    ````
+
+  </Tab>
+</Tabs>
+
+<ExpandableGroup>
+  <Expandable title="Error Handling" default-open="false">
+
+    Common errors include `401 Unauthorized` for invalid keys and `429 Rate Limit` for excessive requests. Implement retries with exponential backoff.
+
+  </Expandable>
+  <Expandable title="Rate Limits" default-open="false">
+
+    API allows 1000 requests per minute. Monitor headers like `X-RateLimit-Remaining`.
+
+  </Expandable>
+</ExpandableGroup>
+
+## CRM Integration Example
+
+Connect New-Tel to your CRM for automatic logging.
+
+<CodeGroup tabs="Node.js,Python">
+  ```javascript
+  // Node.js CRM sync
+  const callData = await fetchCallDetails(callId);
+  await crmClient.createLog({
+    type: 'call',
+    duration: callData.duration,
+    customer: callData.from
+  });
+  ```
+  ```python
+  # Python CRM integration
+  import requests
+  call_info = requests.get(f'/calls/{call_id}').json()
+  crm.log_call(call_info['duration'], call_info['to'])
+  ```
+</CodeGroup>
+
+You extend functionality by integrating with tools like Zapier or custom scripts. Webhooks enable real-time updates to your systems. APIs support bulk operations for managing multiple numbers. Secure all integrations with proper authentication. This setup automates telephony workflows, reducing manual effort. Monitor integration health through logs and alerts. New-Tel's flexible APIs adapt to your tech stack, from web apps to enterprise systems. Scale integrations as your business grows.

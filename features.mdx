@@ -1,0 +1,124 @@
+---
+title: Features
+
+description: Key features of New-Tel IP-telephony services including quality and support
+---
+
+## Core Capabilities
+
+New-Tel delivers high-quality IP-telephony with features tailored for businesses across Russia. You benefit from crystal-clear voice, flexible routing, and robust security. These capabilities ensure reliable communication without traditional phone line expenses.
+
+<Columns cols={3}>
+  <Card title="High-Quality Voice" icon="volume-2" href="#">
+    Advanced codecs maintain clarity even on low-bandwidth connections. Experience minimal jitter and packet loss.
+  </Card>
+  <Card title="Per-Second Billing" icon="clock" href="#">
+    Pay only for actual usage time. Transparent rates for local and international calls.
+  </Card>
+  <Card title="24/7 Support" icon="headset" href="#">
+    Round-the-clock assistance via multiple channels. Quick resolution for technical queries.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+
+All features include DDoS protection and encrypted signaling to safeguard your calls.
+
+</Callout>
+
+## Advanced Features
+
+Enhance your setup with optional add-ons like IVR and call recording.
+
+<Steps>
+  <Step title="Enable IVR" icon="phone">
+
+    Configure interactive voice response in the dashboard. Route calls based on keypad inputs.
+
+    ```javascript
+    // IVR configuration example
+    const ivrConfig = {
+      prompt: 'Press 1 for sales, 2 for support',
+      routes: {
+        '1': 'sales-extension',
+        '2': 'support-queue'
+      }
+    };
+    ```
+
+  </Step>
+  <Step title="Call Recording" icon="mic">
+
+    Activate recording for compliance or training. Store files securely in the cloud.
+
+  </Step>
+  <Step title="Call Analytics" icon="bar-chart-3" href="#">
+
+    Access reports on call duration, volume, and peak times. Optimize operations with data insights.
+
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="Local Calls" icon="map-pin">
+
+    Enjoy low rates for intra-Russia communication.
+
+    ````markdown
+    // Rate table (inside Tab, uses markdown table)
+    | Destination | Rate per minute |
+    |-------------|-----------------|
+    | Moscow     | `0.5 RUB`      |
+    | St. Petersburg | `0.6 RUB`  |
+    ````
+
+  </Tab>
+  <Tab title="International" icon="globe">
+
+    Competitive pricing for global destinations.
+
+    ````javascript
+    // International call example (inside Tab)
+    const intlCall = {
+      to: '+1-123-456-7890',
+      from: 'your-virtual-number',
+      codec: 'G711'
+    };
+    ````
+
+  </Tab>
+</Tabs>
+
+<Expandable title="Security Measures" default-open="true">
+
+New-Tel employs SRTP for media encryption and TLS for signaling. You control access with IP whitelisting and strong authentication.
+
+</Expandable>
+
+## Integration Options
+
+Connect New-Tel to your existing systems for seamless workflows.
+
+<CodeGroup tabs="Node.js,Python">
+  ```javascript
+  // Node.js webhook handler
+  app.post('/webhook/call-ended', (req, res) => {
+    const { callId, duration, cost } = req.body;
+    // Log to CRM
+    console.log(`Call ${callId} lasted ${duration}s at ${cost} RUB`);
+  });
+  ```
+  ```python
+  # Python webhook example
+  from flask import Flask, request
+  app = Flask(__name__)
+  @app.route('/webhook/call-started', methods=['POST'])
+  def handle_call():
+      data = request.json
+      call_id = data['callId']
+      print(f"Incoming call: {call_id}")
+      return 'OK', 200
+  ```
+</CodeGroup>
+
+The features provide scalability and cost-efficiency. You customize routing rules for complex scenarios. Analytics help identify trends in call patterns. Support ensures smooth adoption. With virtual numbers from all regions, you establish local presence nationwide. Recording and IVR boost customer interactions. Overall, New-Tel empowers efficient, secure telephony for modern businesses.

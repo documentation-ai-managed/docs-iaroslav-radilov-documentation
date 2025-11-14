@@ -1,0 +1,75 @@
+{
+  "name": "New-Tel Documentation",
+  "initialRoute": "introduction",
+  "primaryColor": "#1594d3",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "icon": "book-open",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "icon": "rocket",
+            "pages": [
+              {
+                "title": "Introduction",
+                "path": "introduction",
+                "icon": "home"
+              },
+              {
+                "title": "Setup Guide",
+                "path": "getting-started",
+                "icon": "settings"
+              }
+            ]
+          },
+          {
+            "group": "Features",
+            "icon": "star",
+            "pages": [
+              {
+                "title": "Core Features",
+                "path": "features",
+                "icon": "phone"
+              }
+            ]
+          },
+          {
+            "group": "Integration",
+            "icon": "plug",
+            "pages": [
+              {
+                "title": "API and Webhooks",
+                "path": "integration",
+                "icon": "code"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "icon": "terminal",
+        "groups": [
+          {
+            "group": "Endpoints",
+            "openapi": "openapi.yaml",
+            "icon": "api"
+          }
+        ]
+      },
+      {
+        "tab": "Changelog",
+        "icon": "clock",
+        "pages": [
+          {
+            "title": "Release History",
+            "path": "changelog",
+            "icon": "calendar"
+          }
+        ]
+      }
+    ]
+  }
+}
